@@ -464,10 +464,19 @@
       "mount-ararat.mp4":     { full: "MOUNT ARARAT \u2014 NOAH'S ARK", short: "MOUNT ARARAT" },
       'red-sea.mp4':          { full: 'THE RED SEA',        short: 'RED SEA' },
     };
+    // RED SEA WARNING FIX (2026-10-24): never fall back to ANOTHER ADVENTURE for a
+    // different video. If a playlist file has no destination entry (a mixed-up copy),
+    // derive its name from the filename instead — red-sea.mp4 -> RED SEA — so the
+    // warning, ticker and board can never pair a Moses/Red Sea video with the intro name.
+    function titleDestinationFor(file) {
+      if (TITLE_DESTINATIONS[file]) return TITLE_DESTINATIONS[file];
+      const name = String(file || '').replace(/\.mp4$/i, '').replace(/-/g, ' ').trim().toUpperCase();
+      return { full: name || 'UNKNOWN DESTINATION', short: name || 'UNKNOWN' };
+    }
     // Builds the launch-warning text for the upcoming video — titlePlaylistIdx
     // is already pointing at it when the warning shows.
     function getTitleLaunchWarningText() {
-      const d = TITLE_DESTINATIONS[TITLE_PLAYLIST[titlePlaylistIdx]] || TITLE_DESTINATIONS['title-intro.mp4'];
+      const d = titleDestinationFor(TITLE_PLAYLIST[titlePlaylistIdx]);
       return isPhoneWidth() ? d.short : `⚠ WARNING: BULLET LINE DEPARTING FOR ${d.full} ⚠`;
     }
     // Next-departure ticker line: names the upcoming rotation video with a live
@@ -477,7 +486,7 @@
       const phone = isPhoneWidth();
       let nextIdx = (titlePlaylistIdx + 1) % TITLE_PLAYLIST.length;
       if (nextIdx === 0) nextIdx = 1; // INTRO LOAD ONLY: intro (index 0) plays on load only, never returns in the automatic loop
-      const d = TITLE_DESTINATIONS[TITLE_PLAYLIST[nextIdx]] || TITLE_DESTINATIONS['title-intro.mp4'];
+      const d = titleDestinationFor(TITLE_PLAYLIST[nextIdx]);
       const dest = phone ? d.short : d.full;
       let remainMs = null;
       if (titleIntroScheduledAt !== null && titleIntroTimer) {
@@ -488,7 +497,7 @@
         const mmss = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
         return phone ? `NEXT: ${dest} ${mmss}` : `NEXT DEPARTURE: ${dest} IN ${mmss}`;
       }
-      const cur = TITLE_DESTINATIONS[TITLE_PLAYLIST[titlePlaylistIdx]] || TITLE_DESTINATIONS['title-intro.mp4'];
+      const cur = titleDestinationFor(TITLE_PLAYLIST[titlePlaylistIdx]);
       const curDest = phone ? cur.short : cur.full;
       return phone ? `NOW: ${curDest}` : `NOW SHOWING: ${curDest}`;
     }
@@ -534,7 +543,7 @@
         departAt = titleIntroScheduledAt + TITLE_INTRO_REPLAY_MS;
       }
       const file = TITLE_PLAYLIST[destIdx];
-      const d = TITLE_DESTINATIONS[file] || TITLE_DESTINATIONS['title-intro.mp4'];
+      const d = titleDestinationFor(file);
       window.bulletlineDeparture = {
         // Board name: the full name when it fits the 20-flap column, else
         // the short name. Pool of Bethesda and Galilee Hillside are
@@ -700,7 +709,7 @@
       if (window.stationEvents) window.stationEvents.emit('departure-warning');
       if (titleRestoreTimer) { clearTimeout(titleRestoreTimer); titleRestoreTimer = null; }
       const msg = document.getElementById('led-ticker-msg');
-      if (msg) { msg.classList.remove('warn-out'); msg.classList.add('warn'); }
+      if (msg) { msg.classList.remove('warn-out'); msg.classList.add('warn'); msg.innerHTML = getTitleLaunchWarningText(); } // RED SEA WARNING FIX: set the warning text for THIS video at once, do not rely only on the ticker loop
       ledTickerLine1.start(LED_TICKER_LAUNCH_STEPS, { loop: true });
       playSound('photo-finish');
       // Line 2: freeze weather/news mid-scroll, hide it, and show LAUNCHING
