@@ -31,7 +31,7 @@
   <meta property="og:url" content="https://eagle3440.github.io/scripture-pursuit/" />
   <meta property="og:type" content="website" />
 
-  <link rel="stylesheet" href="styles.css?v=102">
+  <link rel="stylesheet" href="styles.css?v=104">
   <script src="https://cdn.jsdelivr.net/npm/gameanalytics@4.4.7/dist/GameAnalytics.min.js"></script>
 </head>
 <body>
@@ -318,13 +318,7 @@
                   <span id="phone-clock" class="phone-clock" aria-hidden="true">--:--</span>
                   <div id="ticker-clock" class="flip-clock" aria-label="Station clock"></div>
                 </div>
-                <a class="station-plate" href="readme.html#s11" title="Narrow Gate Station — The Sign" aria-label="Narrow Gate Station — read about the sign">
-                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 23 V11 A11 9 0 0 1 27 11 V23" fill="none" stroke="#f2ecd8" stroke-width="2.4"/><polygon points="15.2,23 16,12.5 16.8,23" fill="#ffe9a8"/><rect x="9.5" y="12" width="2.6" height="11" fill="#f2ecd8"/><rect x="19.9" y="12" width="2.6" height="11" fill="#f2ecd8"/></svg>
-                  <span class="station-plate-text">
-                    <span class="station-plate-name">NARROW GATE STATION</span>
-                    <span class="station-plate-sub">EST. MATTHEW 7:14</span>
-                  </span>
-                </a>
+                <span class="station-name-text">Narrow Gate Station</span>
               </div>
               <div id="ticker-caption" class="ticker-caption">🔒 LOCKED lines need their matching Bullet Train Ticket — click a locked line, or visit the Ticket Store, to unlock it.</div>
               <div id="ticker-header-row" class="ticker-column-headers"></div>
@@ -4237,12 +4231,6 @@
 
       function tickerBuildRows() {
         const owned = tickerOwnedPacks();
-        // Station sign position (Bill, 2026-10-16): with NO tickets owned
-        // the sign keeps its band-centered lift; once ANY ticket is bought
-        // the sign returns to its original header-centered spot — in the
-        // owned layout the lifted sign gets pushed out of the board top.
-        const boardEl = document.querySelector(".ticker-board");
-        if (boardEl) boardEl.classList.toggle("sign-original", owned.length > 0);
         const now = new Date();
         const rows = activeTicketLines.map((t, idx) => {
           const accessible = t.packId === null || owned.includes(t.packId);
