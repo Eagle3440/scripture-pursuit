@@ -123,11 +123,9 @@
     font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;
     letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px;
   }
-  /* Two link wrappers (3 + 2 + spacer): vanish as boxes except on phone
-     (below), so the desktop single line is unchanged. The spacer is
-     phone-only and holds the empty third column in wrapper 2. */
+  /* Two link wrappers (3 + 3): vanish as boxes except on phone
+     (below), so the desktop single line is unchanged. */
   .doc-link-wrapper{display:contents;}
-  .doc-links .link-spacer{display:none;}
   .doc-links a{color:var(--blue);text-decoration:none;}
   .doc-links a:hover{text-decoration:underline;}
   .doc-links .sep{color:var(--muted);margin:0 10px;}
@@ -152,18 +150,17 @@
     body{font-size:16px;}
     table{font-size:12.5px;}
     th,td{padding:8px 8px;}
-    /* Phone footer links: two wrappers, 3 over 2, columns lined up
+    /* Phone footer links: two wrappers, 3 over 3, columns lined up
        (2026-10-16, Bill's call — same treatment as the game + story).
-       Wrapper 1 takes HOW TO PLAY/BUY TICKET/FEEDBACK; wrapper 2 takes
-       TERMS/LICENSE plus an empty spacer in the third column, so TERMS
-       sits under HOW TO PLAY and LICENSE under BUY TICKET. Every link
+       Wrapper 1 takes HOW TO PLAY/START GAME/BUY TICKET; wrapper 2 takes
+       FEEDBACK/TERMS/LICENSE, so FEEDBACK sits under HOW TO PLAY,
+       TERMS under START GAME, and LICENSE under BUY TICKET. Every link
        takes exactly one third of its wrapper. The "|" separators hide
        on phone only; desktop keeps the single line. Letter spacing
        tightens on phone only so HOW TO PLAY fits its third. */
     .doc-links{display:flex;flex-direction:column;gap:10px;letter-spacing:.06em;}
     .doc-link-wrapper{display:flex;gap:6px;width:100%;}
     .doc-links .doc-link-wrapper a{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;}
-    .doc-links .link-spacer{display:block;flex:1 1 0;min-width:0;}
     .doc-links .sep{display:none;}
   }
 
@@ -521,7 +518,7 @@ Page reload/new browser session:
 
     <footer>
       <nav class="doc-links">
-        <span class="doc-link-wrapper"><a href="#">HOW TO PLAY</a><span class="sep">|</span><a href="store.html">BUY TICKET</a><span class="sep">|</span><a href="#" class="feedback-link" onclick="openFeedbackModal();return false;">FEEDBACK</a></span><span class="sep">|</span><span class="doc-link-wrapper"><a href="terms.html">TERMS</a><span class="sep">|</span><a href="license.html">LICENSE</a><span class="link-spacer" aria-hidden="true"></span></span>
+        <span class="doc-link-wrapper"><a href="#">HOW TO PLAY</a><span class="sep">|</span><a href="index.html">START GAME</a><span class="sep">|</span><a href="store.html">BUY TICKET</a></span><span class="sep">|</span><span class="doc-link-wrapper"><a href="#" class="feedback-link" onclick="openFeedbackModal();return false;">FEEDBACK</a><span class="sep">|</span><a href="terms.html">TERMS</a><span class="sep">|</span><a href="license.html">LICENSE</a></span>
       </nav>
       <a class="back" href="index.html" onclick="window.close();setTimeout(function(){window.location.href='index.html';},300);return false;">&larr; Back to the Game</a>
       <p class="copy">&copy; 2026 William Monti. All rights reserved.</p>
