@@ -2103,16 +2103,55 @@
       gap: 12px;
     }
 
-    /* Station name text (2026-10-24, Bill's call): the emerald plate sign is
-       gone completely. In its place, plain lighter-grey text, no link,
-       no border, no background, no emblem. */
-    .station-name-text {
-      color: #c0c0c0;
+    /* Station name plate (2026-10-16, Bill's pick — Option B, green
+       enamel; restored 2026-10-17 at Bill's call): the ORIGINAL
+       code-drawn sign is back in the board header — NARROW GATE STATION
+       with EST. MATTHEW 7:14 under it. The picture sign
+       (station-sign.jpg) is out; the game no longer loads it. The
+       station's name is NARROW GATE STATION everywhere again (renamed
+       back later on 2026-10-17 — race finish bar, story, and readmes
+       all match the sign). The border stays ON in every
+       ticket state (Bill's call, 2026-10-16 — the old owned-state
+       border removal stays retired). Lettering is the original 15px
+       design eased to 14.5px / 3.2px tracking so the whole plate
+       measures inside the 315px slot the picture sign occupied; the
+       look is unchanged. Desktop only — no sign on phones (Bill,
+       2026-10-17). */
+    .station-plate {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      background: linear-gradient(180deg, #0e4d36, #083324);
+      border: 2px solid #e9e2c8;
+      border-radius: 6px;
+      padding: 6px 18px 7px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), inset 0 0 0 3px #083324, inset 0 0 0 4px rgba(233, 226, 200, 0.5);
+      color: #f2ecd8;
       font-family: Arial, Helvetica, sans-serif;
       font-weight: 700;
       font-size: 14.5px;
       letter-spacing: 3.2px;
-      white-space: nowrap;
+      transition: box-shadow 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    /* The sign is a link (2026-10-18, Bill: it needs to LOOK like one):
+       no halo in ANY state (Bill, 2026-10-19 — the resting halo and
+       then the hover flare both came off at his call). SIGN HOVER OFF
+       (Bill, 2026-10-24): the hover/focus brightening is gone too —
+       border, letters, and emblem stay exactly as at rest, so hovering
+       changes nothing. No size, position, or layout change in any
+       state. The plate is still a link. */
+    .station-plate:hover, .station-plate:focus-visible {
+      color: #f2ecd8;
+      border-color: #e9e2c8;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), inset 0 0 0 3px #083324, inset 0 0 0 4px rgba(233, 226, 200, 0.5);
+      outline: none;
+    }
+    .station-plate svg { width: 21px; height: 18px; flex: none; transition: filter 0.25s ease; }
+    .station-plate:hover svg, .station-plate:focus-visible svg {
+      filter: none;
     }
 
     /* Firefox rider notice (2026-10-18, Bill's call): Firefox/Floorp
@@ -2148,7 +2187,37 @@
       cursor: pointer;
       padding: 1px 2px;
     }
-
+    .station-plate-text { display: flex; flex-direction: column; align-items: center; }
+    .station-plate-sub {
+      font-size: 7.5px;
+      font-weight: 400;
+      letter-spacing: 4px;
+      padding-left: 4px;
+      color: #d9d2b8;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+    /* Any ticket owned (1-5): the sign SHRINKS (Bill, 2026-10-17 — his
+       fix for the owned-state overlap: instead of moving the sign or
+       stripping its border, a smaller sign overlaps nothing). The
+       .sign-original class is set by tickerBuildRows whenever
+       tickerOwnedPacks().length > 0. Smaller lettering, tighter
+       padding, smaller emblem — a genuinely smaller plate, border and
+       all. The desktop position rule below (transform: none in the
+       owned state) still applies on top of this. */
+    .ticker-board.sign-original .station-plate {
+      font-size: 12px;
+      letter-spacing: 2.6px;
+      padding: 5px 14px 6px;
+      gap: 8px;
+    }
+    .ticker-board.sign-original .station-plate svg { width: 17px; height: 15px; }
+    .ticker-board.sign-original .station-plate-sub {
+      font-size: 6.5px;
+      letter-spacing: 3.4px;
+      padding-left: 3.4px;
+      margin-top: 2px;
+    }
 
     /* Solari flip clock (2026-10-16, Bill's pick — style #3): cream flap
        cards with the maker's split line, dark housing, BULLET LINE plate.
@@ -2313,6 +2382,15 @@
       /* The board header keeps the height the clock used to fill, so the
          panel bottom lands exactly where it did before the move. */
       .ticker-header { min-height: 52px; box-sizing: border-box; }
+      /* Bill's call, 2026-10-16: center the station plate top-to-bottom
+         in its header band on desktop (the band as framed by the board's
+         top edge and the header divider; measured center = -12px). The
+         earlier -4px nudge was too small for his eye to register. */
+      .station-plate { transform: translateY(-12px); }
+      /* Any ticket owned: the sign returns to its original spot (Bill,
+         2026-10-16 — the lifted sign gets pushed out of the board top
+         once tickets are bought). The class is set by tickerBuildRows. */
+      .ticker-board.sign-original .station-plate { transform: none; }
     }
 
     .ticker-column-headers {
@@ -2804,9 +2882,10 @@
   /* Start-screen fit fix is DESKTOP-ONLY (Bill's call, 2026-10-13): restore
      the pre-fix spacing on phones so the phone layout stays untouched. */
   .ticker-header { padding-bottom: 3px; margin-bottom: 3px; flex-wrap: wrap; } /* tightened 2026-10-16 for the flip clock fit; wrap lets the station plate take its own centered line under the phone header */
-  /* Station name text on phones (2026-10-24): plain text, not a plate, so it
-     fits the phone header — smaller lettering, same lighter grey. */
-  .station-name-text { font-size: 12px; letter-spacing: 1.5px; }
+  /* No station sign on phones (Bill, 2026-10-17): too big, and there's
+     nowhere to put it. Desktop keeps the sign; the phone board header is
+     ARRIVALS / DEPARTURES + the clock only. */
+  .station-plate { display: none; }
   /* The fancy flip clock is desktop-only (Bill, 2026-10-17): on phones the
      old plain time is back in its old spot — same look and size as before
      (cyan Playfair, 12px on phone). */
