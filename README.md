@@ -47,7 +47,7 @@ Seven cinematic clips play over the title-train picture on the title screen:
 * `time-tunnel.mp4` -- A train ride through a time vortex.
 * `valley-of-elah.mp4` -- Valley of Elah, David and Goliath.
 * `destination-unknown.mp4` -- A mystery destination.
-* `blast-off.mp4` -- Scripture Bound.
+* `galilee-hillside.mp4` -- Galilee Hillside, feeding of the 5000.
 * `mount-ararat.mp4` -- Mount Ararat, where Noah's Ark came to rest (Genesis 8:4).
 * `red-sea.mp4` -- The Red Sea, Moses and the crossing on dry ground.
 
@@ -236,7 +236,7 @@ The project is organized into a handful of files rather than a single monolithic
 * `questions.json` -- The KJV question bank (100 free questions plus 901 across the five Ticket Store packs -- 1,001 total), including scripture references, quotes, and answer choices.
 * `store.html` -- The standalone Ticket Store page described above, sharing the game's branding, fog background, and visual style.
 * `logo.png` -- The game's logo image.
-* `title-intro.mp4`, `time-tunnel.mp4`, `valley-of-elah.mp4`, `destination-unknown.mp4`, `blast-off.mp4`, `mount-ararat.mp4`, `red-sea.mp4` -- The seven title-screen videos (see Title Videos above). They must sit next to `index.html`.
+* `title-intro.mp4`, `time-tunnel.mp4`, `valley-of-elah.mp4`, `destination-unknown.mp4`, `galilee-hillside.mp4`, `mount-ararat.mp4`, `red-sea.mp4` -- The seven title-screen videos (see Title Videos above). They must sit next to `index.html`.
 * `LICENSE` -- Project license terms (plain text).
 * `license.html` -- The same license terms as a styled web page.
 
