@@ -2302,13 +2302,13 @@
       bottom: 12px;
       z-index: 6;
     }
-    .clock-dock .flip-clock { padding: 5px 9px 4px; border-radius: 8px; }
+    .clock-dock .flip-clock { padding: 4px 8px 3px; border-radius: 8px; }
     .clock-dock .flip-clock-cards { gap: 4px; }
-    .clock-dock .flip-card { width: 32px; height: 39px; font-size: 30px; border-radius: 5px; } /* one step smaller, Bill's call 2026-10-16: ~60px housing, 30px digits */
-    .clock-dock .flip-half span, .clock-dock .flip-leaf span { height: 39px; line-height: 39px; }
-    .clock-dock .flip-bottom span, .clock-dock .flip-leaf-bottom span { transform: translateY(-19.5px); }
-    .clock-dock .flip-colon { font-size: 28px; }
-    .clock-dock .flip-plate { font-size: 8px; letter-spacing: 3px; padding-left: 3px; margin-top: 3px; }
+    .clock-dock .flip-card { width: 28px; height: 34px; font-size: 26px; border-radius: 5px; } /* one step smaller again, Bill's call 2026-10-24, desktop only: ~51px housing, 26px digits */
+    .clock-dock .flip-half span, .clock-dock .flip-leaf span { height: 34px; line-height: 34px; }
+    .clock-dock .flip-bottom span, .clock-dock .flip-leaf-bottom span { transform: translateY(-17px); }
+    .clock-dock .flip-colon { font-size: 24px; }
+    .clock-dock .flip-plate { font-size: 7px; letter-spacing: 3px; padding-left: 3px; margin-top: 3px; }
     @media (min-width: 768px) {
       /* The board header keeps the height the clock used to fill, so the
          panel bottom lands exactly where it did before the move. */
