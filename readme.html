@@ -22,12 +22,6 @@
     min-height:100vh;
   }
   .page{max-width:800px;margin:0 auto;padding:64px 24px 80px;}
-  /* The Narrow Gate artwork in the station-sign section. */
-  .gate-art{margin:22px auto;text-align:center;}
-  .gate-art img{max-width:420px;width:100%;height:auto;border-radius:10px;
-    box-shadow:0 10px 30px rgba(10,20,36,.35);display:block;margin:0 auto;}
-  .gate-art figcaption{font-size:14px;color:var(--muted);font-style:italic;margin-top:10px;}
-  .gate-art.small img{max-width:210px;}
   .verse-quote{font-style:italic;text-align:center;margin:18px 24px;}
 
   /* ---------- document header ---------- */
@@ -271,10 +265,9 @@
         <li><a href="#s8"><span class="n">&#9888;&#65039;</span><span class="t">Hazard Events</span></a></li>
         <li><a href="#s9"><span class="n">&#128260;</span><span class="t">Question Deck Shuffle Logic</span></a></li>
         <li><a href="#s10"><span class="n">&#128240;</span><span class="t">The Jerusalem Herald News Ticker</span></a></li>
-        <li><a href="#s11"><span class="n"><img class="toc-art" src="narrow-gate-emblem.png" alt=""></span><span class="t">Narrow Gate Station — The Sign</span></a></li>
-        <li><a href="#s12"><span class="n">&#128172;</span><span class="t">Feedback</span></a></li>
-        <li><a href="#s13"><span class="n">&#128193;</span><span class="t">Project Structure</span></a></li>
-        <li><a href="#s14"><span class="n">&#128220;</span><span class="t">License</span></a></li>
+        <li><a href="#s11"><span class="n">&#128172;</span><span class="t">Feedback</span></a></li>
+        <li><a href="#s12"><span class="n">&#128193;</span><span class="t">Project Structure</span></a></li>
+        <li><a href="#s13"><span class="n">&#128220;</span><span class="t">License</span></a></li>
       </ol>
     </nav>
 
@@ -499,28 +492,11 @@ Page reload/new browser session:
       </section>
 
       <section id="s11">
-        <h2><span class="e"><img class="h2-art" src="narrow-gate-emblem.png" alt=""></span>Narrow Gate Station — The Sign</h2>
-        <p>Every line on the board — and every race — runs to one station, and the station has a name:</p>
-        <p class="verse-quote">"Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it." — Matthew 7:14 (KJV)</p>
-        <p><strong>NARROW GATE STATION.</strong> The name rides the race board's Step 0 bar, where both trains finish — and on the title screen it hangs as a <strong>station sign</strong> in the departures board header: deep emerald-green enamel with cream letters and a cream border, in the style of the great old railway signs, with a maker's line underneath — <strong>EST. MATTHEW 7:14</strong>.</p>
-        <figure class="gate-art small">
-          <img src="narrow-gate.jpg" alt="The Narrow Gate — an ancient stone gate, its wooden doors opened a crack, golden light streaming through the narrow opening onto the path">
-          <figcaption>The Narrow Gate — the emblem brought to life.</figcaption>
-        </figure>
-        <p><strong>The emblem.</strong> At the left of the name sits a small gate drawn in three strokes:</p>
-        <ol>
-          <li><strong>The arch &amp; frame</strong> — one line running up one side, over the rounded top, and down the other: the gate's frame.</li>
-          <li><strong>The two doors</strong> — two slabs standing shut inside the frame, one on the left and one on the right.</li>
-          <li><strong>The narrow opening of light</strong> — a thin wedge of gold between the doors: the doors are open just a crack, and the light from the far side comes through. It is a sliver on purpose — the gate is narrow.</li>
-        </ol>
-      </section>
-
-      <section id="s12">
         <h2><span class="e">&#128172;</span>Feedback</h2>
         <p>A <strong>FEEDBACK</strong> link in the top navigation opens an in-page form for sending questions, comments, or suggestions about the game directly to the developer's email.</p>
       </section>
 
-      <section id="s13">
+      <section id="s12">
         <h2><span class="e">&#128193;</span>Project Structure</h2>
         <p><strong>Built with vanilla HTML5, CSS3, and JavaScript -- no frameworks, no build step.</strong></p>
       <p>The project is organized into a handful of files rather than a single monolithic one, separating the question data and styling from the application logic:</p>
@@ -530,15 +506,13 @@ Page reload/new browser session:
           <li><code>questions.json</code> -- The KJV question bank (100 free questions plus 901 across the five Ticket Store packs -- 1,001 total), including scripture references, quotes, and answer choices.</li>
           <li><code>store.html</code> -- The standalone Ticket Store page described above, sharing the game's branding, fog background, and visual style.</li>
           <li><code>logo.png</code> -- The game's logo image.</li>
-          <li><code>narrow-gate-emblem.png</code> -- The station emblem shown at the head of the station-sign section above.</li>
-          <li><code>narrow-gate.jpg</code> -- The Narrow Gate artwork shown beside the emblem description in the station-sign section above.</li>
           <li><code>title-intro.mp4</code>, <code>time-tunnel.mp4</code>, <code>sea-of-galilee.mp4</code>, <code>galilee-hillside.mp4</code>, <code>jerusalem-entry.mp4</code>, <code>pool-of-bethesda.mp4</code>, <code>bethany.mp4</code>, <code>jericho.mp4</code>, <code>mount-ararat.mp4</code>, <code>jerusalem-tomb.mp4</code> -- The ten title-screen videos (see Title Videos above). They must sit next to <code>index.html</code>.</li>
           <li><code>LICENSE</code> -- Project license terms (plain text).</li>
           <li><code>license.html</code> -- The same license terms as a styled web page.</li>
         </ul>
       </section>
 
-      <section id="s14">
+      <section id="s13">
         <h2><span class="e">&#128220;</span>License</h2>
         <p>(c) 2026 William Monti. All rights reserved.</p>
         <p>This game is proprietary software. See the LICENSE file for the full terms: no copying, modifying, distributing, or selling any part of the game without written permission.</p>

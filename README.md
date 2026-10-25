@@ -222,24 +222,6 @@ The title screen features a two-line scrolling LED ticker themed as a fictional 
 
 ---
 
-## <img src="narrow-gate-emblem.png" width="32" alt=""> Narrow Gate Station — The Sign
-
-Every line on the board — and every race — runs to one station, and the station has a name:
-
-> *"Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it."* — Matthew 7:14 (KJV)
-
-**NARROW GATE STATION.** The name rides the race board's Step 0 bar, where both trains finish — and on the title screen it hangs as a **station sign** in the departures board header: deep emerald-green enamel with cream letters and a cream border, in the style of the great old railway signs, with a maker's line underneath — **EST. MATTHEW 7:14**.
-
-<img src="narrow-gate.jpg" width="210" alt="The Narrow Gate — an ancient stone gate, its wooden doors opened a crack, golden light streaming through the narrow opening onto the path">
-
-**The emblem.** At the left of the name sits a small gate drawn in three strokes:
-
-1. **The arch & frame** — one line running up one side, over the rounded top, and down the other: the gate's frame.
-2. **The two doors** — two slabs standing shut inside the frame, one on the left and one on the right.
-3. **The narrow opening of light** — a thin wedge of gold between the doors: the doors are open just a crack, and the light from the far side comes through. It is a sliver on purpose — the gate is narrow.
-
----
-
 ## 💬 Feedback
 
 A **FEEDBACK** link in the top navigation opens an in-page form for sending questions, comments, or suggestions about the game directly to the developer's email.
@@ -257,8 +239,6 @@ The project is organized into a handful of files rather than a single monolithic
 * `questions.json` -- The KJV question bank (100 free questions plus 901 across the five Ticket Store packs -- 1,001 total), including scripture references, quotes, and answer choices.
 * `store.html` -- The standalone Ticket Store page described above, sharing the game's branding, fog background, and visual style.
 * `logo.png` -- The game's logo image.
-* `narrow-gate-emblem.png` -- The station emblem shown at the head of the station-sign section above.
-* `narrow-gate.jpg` -- The Narrow Gate artwork shown beside the emblem description in the station-sign section above.
 * `title-intro.mp4`, `time-tunnel.mp4`, `sea-of-galilee.mp4`, `galilee-hillside.mp4`, `jerusalem-entry.mp4`, `pool-of-bethesda.mp4`, `bethany.mp4`, `jericho.mp4`, `mount-ararat.mp4`, `jerusalem-tomb.mp4` -- The ten title-screen videos (see Title Videos above). They must sit next to `index.html`.
 * `LICENSE` -- Project license terms (plain text).
 * `license.html` -- The same license terms as a styled web page.
