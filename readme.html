@@ -282,7 +282,7 @@
           <li><strong>The Ticket Store:</strong> Spend your lifetime Total Treasury on five themed question packs -- each unlocking hundreds of additional KJV questions and a matching category-only way to play. See below for details.</li>
           <li><strong>Procedural Web Audio API Sound Effects:</strong> Sound effects and train ambient audio generated programmatically via JavaScript -- no audio assets required for gameplay. The title-screen weather music is embedded in the page.</li>
           <li><strong>The Jerusalem Herald News Ticker:</strong> A two-line LED marquee on the title screen delivers scrolling live weather from the Holy Land and a rotating feed of KJV-inspired "breaking news" headlines -- see below for details.</li>
-          <li><strong>Title Videos:</strong> Ten cinematic clips play over the title-train picture -- <code>title-intro.mp4</code> on page load (the opening scene always stays the same), then the other nine in a random order shuffled once per session, looping until all ten have played, with each departure leaving at the top of a minute -- one train every 3 minutes. Each launch is announced with an amber ticker warning naming the train's destination ("WARNING: BULLET LINE DEPARTING FOR THE SEA OF GALILEE") plus a LAUNCHING ignition (desktop only), and the &#8635; button replays the intro anytime. See below for details.</li>
+          <li><strong>Title Videos:</strong> Seven cinematic clips play over the title-train picture -- <code>title-intro.mp4</code> on page load (the opening scene always stays the same, and it does not return in the automatic loop), then the other six in a random order shuffled once per session, looping among those six, with each departure leaving at the top of a minute -- one train every 3 minutes. Each launch is announced with an amber ticker warning naming the train's destination ("WARNING: BULLET LINE DEPARTING FOR THE RED SEA") plus a LAUNCHING ignition (desktop only), and the &#8635; button replays the intro anytime. See below for details.</li>
           <li><strong>Responsive &amp; Immersive UI:</strong> Features a custom neon train CSS layout, animated fog background, mobile-optimized scripture viewing drawers, and dynamic game statistics tracking.</li>
         </ul>
       </section>
@@ -309,28 +309,25 @@
 
       <section id="s3">
         <h2><span class="e">&#127916;</span>Title Videos</h2>
-        <p>Ten cinematic clips play over the title-train picture on the title screen:</p>
+        <p>Seven cinematic clips play over the title-train picture on the title screen:</p>
         <ul>
-          <li><code>title-intro.mp4</code> -- Plays automatically on page load.</li>
+          <li><code>title-intro.mp4</code> -- Plays automatically on page load, and does not repeat in the automatic loop.</li>
           <li><code>time-tunnel.mp4</code> -- A train ride through a time vortex.</li>
-          <li><code>sea-of-galilee.mp4</code> -- A bullet train crossing the Sea of Galilee at sunset.</li>
-          <li><code>galilee-hillside.mp4</code> -- The train flies over the Galilee hillside crowd at the feeding of the 5,000.</li>
-          <li><code>jerusalem-entry.mp4</code> -- A lightning train arriving over the city.</li>
-          <li><code>pool-of-bethesda.mp4</code> -- A bullet train arriving over Jerusalem at sunset, through a time portal.</li>
-          <li><code>bethany.mp4</code> -- Bethany, the village of Lazarus just outside Jerusalem.</li>
-          <li><code>jericho.mp4</code> -- Jericho, where the walls fell (Joshua 6).</li>
+          <li><code>valley-of-elah.mp4</code> -- Valley of Elah, David and Goliath.</li>
+          <li><code>destination-unknown.mp4</code> -- A mystery destination.</li>
+          <li><code>blast-off.mp4</code> -- Scripture Bound.</li>
           <li><code>mount-ararat.mp4</code> -- Mount Ararat, where Noah's Ark came to rest (Genesis 8:4).</li>
-          <li><code>jerusalem-tomb.mp4</code> -- Jerusalem, the empty tomb -- the stone rolled away, He is risen.</li>
+          <li><code>red-sea.mp4</code> -- The Red Sea, Moses and the crossing on dry ground.</li>
         </ul>
-        <p>They're shuffled once per session: the intro always plays first (the opening scene stays the same), then the other nine play in a random order drawn when the page loads. After the intro, the title picture returns; the next video in that session's shuffled order leaves on the station's timetable -- the picture rests at least two minutes, then the departure goes at the top of the next minute, so with the ten-second clips a train pulls out every 3 minutes on the dot -- until all ten have played, then the loop starts over from the intro in the same shuffled order. A new shuffle is drawn every time the page is loaded. It runs the same on phone and desktop.</p>
+        <p>They're shuffled once per session: the intro always plays first on page load (the opening scene stays the same), then the other six play in a random order drawn when the page loads. After the intro, the title picture returns; the next video in that session's shuffled order leaves on the station's timetable -- the picture rests at least two minutes, then the departure goes at the top of the next minute, so with the ten-second clips a train pulls out every 3 minutes on the dot -- until all six have played, then the loop starts over among those six, without returning to the intro automatically. A new shuffle is drawn every time the page is loaded. It runs the same on phone and desktop.</p>
         <ul>
           <li>The videos fill the title picture exactly, playing above it but below the treasury HUD, so your Shekels stay visible.</li>
           <li>Video sound follows the sound switch -- the clips stay muted until you turn sound on.</li>
-          <li><strong>Ticker launch warning:</strong> every video launch is announced on the news ticker -- line 1 clears and an amber warning appears, fading in and pulsing like a warning beacon until the video ends, naming where the bullet train is headed: <code>&#9888; WARNING: BULLET LINE DEPARTING FOR THE SEA OF GALILEE &#9888;</code> on desktop, or just the shortened destination like <code>SEA OF GALILEE</code> on phone. A single two-tone warning alarm sounds once when the warning appears (it follows the sound switch), and the weather music cuts out for the duration of the video, returning on its own afterward. When the video ends, the warning fades out and line 1 goes back to its normal welcome messages. The full launch sequence is: departure timer (to the top of the minute) --&gt; warning + music cut --&gt; 3 seconds --&gt; video.</li>
-          <li>The <strong>&#8635; replay button</strong> (bottom-right of the picture on desktop, top-right on phone) replays the intro at any time, which also restarts the shuffled sequence from the beginning.</li>
+          <li><strong>Ticker launch warning:</strong> every video launch is announced on the news ticker -- line 1 clears and an amber warning appears, fading in and pulsing like a warning beacon until the video ends, naming where the bullet train is headed: <code>&#9888; WARNING: BULLET LINE DEPARTING FOR THE RED SEA &#9888;</code> on desktop, or just the shortened destination like <code>RED SEA</code> on phone. A single two-tone warning alarm sounds once when the warning appears (it follows the sound switch), and the weather music cuts out for the duration of the video, returning on its own afterward. When the video ends, the warning fades out and line 1 goes back to its normal welcome messages. The full launch sequence is: departure timer (to the top of the minute) --&gt; warning + music cut --&gt; 3 seconds --&gt; video.</li>
+          <li>The <strong>&#8635; replay button</strong> (bottom-right of the picture on desktop, top-right on phone) replays the intro at any time (manual only; the automatic loop does not return to the intro).</li>
           <li>Starting a game stops the video sequence; returning to the title screen restarts the three-minute countdown.</li>
           <li><strong>Background tabs go quiet:</strong> if the tab is hidden (another tab, minimized window, or the browser closed but still running in the background), the game freezes its title-screen ambience -- the departures board, the shuffled video sequence, the tickers -- and silences all audio. Everything resumes exactly where it froze when you come back. Gameplay itself is untouched.</li>
-          <li>Deployment note: all ten <code>.mp4</code> files must sit in the same folder as <code>index.html</code>. If one is missing, the sequence skips it and moves on to the next.</li>
+          <li>Deployment note: all seven <code>.mp4</code> files must sit in the same folder as <code>index.html</code>. If one is missing, the sequence skips it and moves on to the next.</li>
         </ul>
       </section>
       <section id="s4">
@@ -503,7 +500,7 @@ Page reload/new browser session:
           <li><code>questions.json</code> -- The KJV question bank (100 free questions plus 901 across the five Ticket Store packs -- 1,001 total), including scripture references, quotes, and answer choices.</li>
           <li><code>store.html</code> -- The standalone Ticket Store page described above, sharing the game's branding, fog background, and visual style.</li>
           <li><code>logo.png</code> -- The game's logo image.</li>
-          <li><code>title-intro.mp4</code>, <code>time-tunnel.mp4</code>, <code>sea-of-galilee.mp4</code>, <code>galilee-hillside.mp4</code>, <code>jerusalem-entry.mp4</code>, <code>pool-of-bethesda.mp4</code>, <code>bethany.mp4</code>, <code>jericho.mp4</code>, <code>mount-ararat.mp4</code>, <code>jerusalem-tomb.mp4</code> -- The ten title-screen videos (see Title Videos above). They must sit next to <code>index.html</code>.</li>
+          <li><code>title-intro.mp4</code>, <code>time-tunnel.mp4</code>, <code>valley-of-elah.mp4</code>, <code>destination-unknown.mp4</code>, <code>blast-off.mp4</code>, <code>mount-ararat.mp4</code>, <code>red-sea.mp4</code> -- The seven title-screen videos (see Title Videos above). They must sit next to <code>index.html</code>.</li>
           <li><code>LICENSE</code> -- Project license terms (plain text).</li>
           <li><code>license.html</code> -- The same license terms as a styled web page.</li>
         </ul>
