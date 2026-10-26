@@ -3396,9 +3396,18 @@
         });
       };
       video.onended = () => finishEndSequence();
-      video.onerror = () => usePlaceholder();
+      let loseFallbackTried = false;
+      video.onerror = () => {
+        // Per-opponent lose video missing? Fall back to the old lose.mp4 once, then the placeholder.
+        if (!isWin && !loseFallbackTried && video.src && video.src.indexOf('lose-') !== -1) {
+          loseFallbackTried = true;
+          video.src = 'lose.mp4';
+          return;
+        }
+        usePlaceholder();
+      };
       video.oncanplay = () => useVideo();
-      video.src = isWin ? 'win.mp4' : 'lose.mp4';
+      video.src = isWin ? 'win.mp4' : 'lose-' + (chosenOpponent ? chosenOpponent.id : 'disciple') + '.mp4';
       // Safety net: if neither event fires, fall back to the placeholder.
       endSeqTimers.push(setTimeout(() => { if (!settled) usePlaceholder(); }, 2500));
     }
