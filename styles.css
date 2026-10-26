@@ -2800,7 +2800,21 @@
 @media (max-width: 767px) {
 
   /* --- Departures board: stop TIME/TRK/STATUS columns colliding --- */
-  .ticker-board { padding: 12px; }
+  .ticker-board { padding: 12px 8px; }
+  /* --- WIDER PHONE TICKERS (2026-10-26, Bill-approved, measured) ---
+     Both home-screen tickers stretch 16px further each side, into the
+     card's 24px side padding, so each edge still sits about 8px inside
+     the card — closer to the wrapper, centered, nothing cut off at the
+     screen edge. Negative side margins, NOT auto margins: auto margins
+     on a flex item wider than its container park it at the left edge
+     (measured: board 25px in on the left, 7px past the card on the
+     right). With -16px margins the board and LED both measured 9px /
+     9px and 14px / 14px inside the card, centered difference 0.
+     Font sizes and letter-spacing are NOT changed, so the letters are
+     not squeezed any tighter; the wider box is what gives the board
+     cells and the scrolling LED text more room. */
+  .question-box { padding: 10px 4px; }
+  .question-box, #ticker-wrap { width: calc(100% + 32px); max-width: calc(100% + 32px); margin-left: -16px; margin-right: -16px; }
   /* Start-screen fit fix is DESKTOP-ONLY (Bill's call, 2026-10-13): restore
      the pre-fix spacing on phones so the phone layout stays untouched. */
   .ticker-header { padding-bottom: 3px; margin-bottom: 3px; flex-wrap: wrap; } /* tightened 2026-10-16 for the flip clock fit; wrap lets the station plate take its own centered line under the phone header */
