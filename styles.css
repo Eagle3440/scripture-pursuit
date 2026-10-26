@@ -2818,19 +2818,32 @@
   /* Start-screen fit fix is DESKTOP-ONLY (Bill's call, 2026-10-13): restore
      the pre-fix spacing on phones so the phone layout stays untouched. */
   .ticker-header { padding-bottom: 3px; margin-bottom: 3px; flex-wrap: wrap; } /* tightened 2026-10-16 for the flip clock fit; wrap lets the station plate take its own centered line under the phone header */
-  /* Station name text on phones (2026-10-24): plain text, not a plate, so it
-     fits the phone header — smaller lettering, same lighter grey. */
-  .station-name-text { font-size: 12px; letter-spacing: 0.5px; }
+  /* --- PHONE BOARD HEADER REVERSED, TIME WITH TITLE (2026-10-26, Bill's call) ---
+     CSS order only, phone only: top row = Narrow Gate Station alone,
+     full width; second row = ARRIVALS / DEPARTURES left + time right
+     ("move time even with ARRIVALS / DEPARTURES"). This replaces the
+     previous reverse layout (station + time on top, title below).
+     Desktop untouched: HTML order is unchanged, so the desktop
+     one-row header (title / controls / station) keeps its own rules. */
+  .station-name-text { font-size: 12px; letter-spacing: 0.5px; flex: 1 1 100%; text-align: left; order: 1; }
+  .ticker-title { order: 2; flex: 0 1 auto; text-align: left; }
+  .ticker-controls { margin-left: auto; order: 3; }
+  /* Whole board moved down 9px on phone — the same as its 9px side gap
+     to the card after the v106 wider-tickers build — so the board sits
+     a little lower, even with its left/right buffer. Base wrap margin
+     4px -> 13px; left/right -16px margins from the wider-tickers rule
+     above are untouched. */
+  #ticker-wrap { margin-top: 22px; } /* was 13px after the first +9px move (2026-10-26 header rework); now +9px more, total +18px from the original 4px, per Bill's "move board down more" — visible in the test screenshot, sides still 9px / 9px */
   /* The fancy flip clock is desktop-only (Bill, 2026-10-17): on phones the
-     old plain time is back in its old spot — same look and size as before
-     (cyan Playfair, 12px on phone). */
+     old plain time is back in its old spot — same look, a little bigger
+     now (cyan Playfair, 14px on phone). */
   #ticker-clock { display: none; }
   .phone-clock {
     display: inline;
     color: #00d2ff;
     text-shadow: 0 0 8px rgba(0, 210, 255, 0.7);
     font-family: 'Playfair Display', serif;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 1px;
   }
   .card-container { padding-bottom: 24px; }
@@ -2842,7 +2855,7 @@
   .flip-colon { font-size: 17px; }
   .flip-plate { font-size: 6px; letter-spacing: 2px; padding-left: 2px; }
   .ticker-column-headers { font-size: 8px; letter-spacing: 0; }
-  .ticker-caption { font-size: 9px; margin: -4px 0 6px 2px; }
+  .ticker-caption { font-size: 9px; margin: 4px 0 6px 2px; } /* was -4px top: that negative margin pulled the caption up into the header's blue bottom border, so the padlock touched the line. +4px clears it by about 7px (header margin-bottom 3px + caption margin-top 4px), phone only */
   .ticker-cell { height: 15px; }
   .ticker-cell span { font-size: 9px; }
 
