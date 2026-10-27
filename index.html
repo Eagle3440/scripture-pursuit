@@ -31,7 +31,7 @@
   <meta property="og:url" content="https://eagle3440.github.io/scripture-pursuit/" />
   <meta property="og:type" content="website" />
 
-  <link rel="stylesheet" href="styles.css?v=110">
+  <link rel="stylesheet" href="styles.css?v=111">
   <script src="https://cdn.jsdelivr.net/npm/gameanalytics@4.4.7/dist/GameAnalytics.min.js"></script>
 </head>
 <body>
@@ -4250,12 +4250,44 @@
         "DELAY 30MIN", "DELAY 45MIN", "DELAY 1HR", "DELAY 2HRS", "DELAY 3HRS"
       ];
       const TICKER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ";
+      // PHONE FLIP TICKER STRETCH (Bill-approved 2026-10-27, phone only):
+      // on phones the STATUS column drops from 12 flip cells to 8, so
+      // every other column's cells get wider and the text reads larger.
+      // Desktop keeps 12 cells and the full original labels. The check
+      // matches the CSS phone breakpoint exactly (max-width: 767px),
+      // and it runs once at board build, like the other phone rules.
+      const TICKER_PHONE = window.matchMedia
+        ? window.matchMedia("(max-width: 767px)").matches
+        : false;
+      const STATUS_LEN = TICKER_PHONE ? 8 : 12;
+      // Shortens a status label for the 8-cell phone column, same way
+      // Bill shortened BOARDING NOW -> BOARDING: drop the extra word,
+      // keep the meaning. Desktop passes through untouched.
+      // Counted 2026-10-27: DELAY 10M would be 9 cells, so it does not
+      // fit 8 — phone delays drop the M for minutes (the default) and
+      // keep H for hours, so DELAY 10 and DELAY 1H both fit and hours
+      // can never be mistaken for minutes. Every return below is 8
+      // chars or fewer.
+      function tickerShortStatus(label) {
+        if (!TICKER_PHONE) return label;
+        if (label === "BOARDING NOW") return "BOARDING";
+        if (label === "DEPARTING") return "DEPART";
+        if (label.indexOf("DELAY ") === 0) {
+          const rest = label.slice(6);
+          const num = parseInt(rest, 10);
+          const isHour = rest.indexOf("H") !== -1;
+          return "DELAY " + num + (isHour ? "H" : "");
+        }
+        const countdown = label.match(/^IN (\d+) MIN$/);
+        if (countdown) return "IN " + countdown[1] + "M";
+        return label;
+      }
       const TICKER_FIELDS = [
         { key: "line", len: 16, color: "#00d2ff", label: "LINE" },
         { key: "dest", len: 20, color: "#00d2ff", label: "DESTINATION" },
         { key: "time", len: 6, color: "#00d2ff", label: "TIME" },
         { key: "trk", len: 4, color: "#00d2ff", label: "TRK" },
-        { key: "status", len: 12, color: null, label: "STATUS" }
+        { key: "status", len: STATUS_LEN, color: null, label: "STATUS" }
       ];
 
       function tickerPad(s, n) { return (s + " ".repeat(n)).slice(0, n); }
@@ -4307,7 +4339,7 @@
           idx: idx,
           line: tickerPad("BULLET LINE", 16), dest: tickerPad(dest, 20),
           time: tickerPad(timeStr, 6), trk: tickerPad("0", 4),
-          status: tickerPad(statusLabel, 12), statusColor: statusColor,
+          status: tickerPad(tickerShortStatus(statusLabel), STATUS_LEN), statusColor: statusColor,
           sortMinutes: -1, locked: false
         };
       }
@@ -4336,7 +4368,7 @@
             idx: idx,
             line: tickerPad(t.line, 16), dest: tickerPad(t.dest, 20),
             time: tickerPad(String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0"), 6),
-            trk: tickerPad(t.trk, 4), status: tickerPad(statusLabel, 12), statusColor: st.color,
+            trk: tickerPad(t.trk, 4), status: tickerPad(tickerShortStatus(statusLabel), STATUS_LEN), statusColor: st.color,
             sortMinutes: h * 60 + m,
             locked: !accessible
           };
