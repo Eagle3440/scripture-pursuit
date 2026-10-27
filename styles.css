@@ -32,6 +32,17 @@
       pointer-events: none;
       z-index: 0;
     }
+    /* Animated station picture: same frame as the still, desktop only. */
+    #station-bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55) saturate(0.95);
+      pointer-events: none;
+      z-index: 0;
+    }
 
     /* The fog is back (Bill, 2026-10-16) on every page EXCEPT the start page,
        which wears the station picture above. #fog-bg only wraps the canvas
@@ -3043,4 +3054,11 @@
     min-width: 0;
   }
 
+}
+
+/* Station video: phone (≤767px) keeps the still picture only. */
+@media (max-width: 767px) {
+  #station-bg-video {
+    display: none;
+  }
 }
