@@ -430,11 +430,6 @@
       // The title intro video follows the sound switch while it's playing.
       const iv = document.getElementById('title-intro-video');
       if (iv && introVideoPlaying) iv.muted = soundMuted;
-      // The station background video follows the same switch — but never
-      // unmutes while it's hidden (phone CSS hides it, and so does leaving
-      // the start page; a display:none video would otherwise keep sounding).
-      const sv = document.getElementById('station-bg-video');
-      if (sv) sv.muted = (getComputedStyle(sv).display === 'none') ? true : soundMuted;
     }
 
     // ---- Title video rotation (over the title-train picture) ----
@@ -2772,8 +2767,6 @@
       document.getElementById('ticker-clock').classList.add('hidden'); // the CURRENT TIME clock lives on the start page only (Bill, 2026-10-16)
       document.getElementById('station-bg').classList.add('hidden'); // the station picture, too — start page only (Bill, 2026-10-16)
       document.getElementById('station-bg-video').classList.add('hidden'); // the animated station picture goes with it (desktop only)
-      const svHide = document.getElementById('station-bg-video');
-      if (svHide) { svHide.pause(); svHide.muted = true; } // a hidden video must not keep sounding
       window.setFogVisible(true); // ...and the fog takes over on every other page
       if (window.setBulletlineTickerSoundSuspended) window.setBulletlineTickerSoundSuspended(true);
       offersWrap.classList.remove('hidden');
@@ -4078,8 +4071,6 @@
       document.getElementById('ticker-clock').classList.remove('hidden'); // back on the start page — the clock returns
       document.getElementById('station-bg').classList.remove('hidden'); // and the station picture returns with it
       document.getElementById('station-bg-video').classList.remove('hidden'); // and the animated station picture returns with it
-      const svShow = document.getElementById('station-bg-video');
-      if (svShow) { svShow.play().catch(() => {}); svShow.muted = (getComputedStyle(svShow).display === 'none') ? true : soundMuted; }
       window.setFogVisible(false); // the fog steps aside for the picture on the start page
       if (window.setBulletlineTickerSoundSuspended) window.setBulletlineTickerSoundSuspended(false);
       startWelcomeLedTicker();
