@@ -31,7 +31,7 @@
   <meta property="og:url" content="https://eagle3440.github.io/scripture-pursuit/" />
   <meta property="og:type" content="website" />
 
-  <link rel="stylesheet" href="styles.css?v=117">
+  <link rel="stylesheet" href="styles.css?v=118">
   <script src="https://cdn.jsdelivr.net/npm/gameanalytics@4.4.7/dist/GameAnalytics.min.js"></script>
 </head>
 <body>
@@ -4866,6 +4866,18 @@
       if (phoneClockEl) stationClock.onTick((d) => {
         phoneClockEl.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       });
+      // Day/night station picture (DAY/NIGHT BACKGROUNDS, Bill, 2026-10-27):
+      // the station clock is the one time source, so the picture rides its
+      // once-a-second tick — day 6 AM to 6 PM, night the rest of the day.
+      // Registered before this first _emit, so the picture is right on load
+      // and flips on its own when the hour turns, with no refresh needed.
+      function updateStationDayNight(d) {
+        const bg = document.getElementById('station-bg');
+        if (!bg) return;
+        const h = d.getHours();
+        bg.classList.toggle('day', h >= 6 && h < 18);
+      }
+      stationClock.onTick(updateStationDayNight);
       stationClock._emit(new Date());
       // The heartbeat lands ON the wall-clock second (2026-10-18 fix for
       // Bill's report: at every departure the board flipped to EN ROUTE

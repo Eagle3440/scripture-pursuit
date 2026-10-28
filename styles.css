@@ -32,6 +32,13 @@
       pointer-events: none;
       z-index: 0;
     }
+    /* Day/night station picture (DAY/NIGHT BACKGROUNDS, Bill, 2026-10-27):
+       the night picture above is the default; the .day class swaps in
+       the daytime picture, same frame, same dimming, same start-page-only
+       behaviour. The class is set from the station clock, 6 AM–6 PM day. */
+    .station-bg.day {
+      background-image: url('station-background-day.jpg');
+    }
     /* The fog is back (Bill, 2026-10-16) on every page EXCEPT the start page,
        which wears the station picture above. #fog-bg only wraps the canvas
        and the two drifting layers; display: contents keeps the wrapper from
