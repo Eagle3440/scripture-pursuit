@@ -3051,3 +3051,52 @@
 
 }
 
+
+    /* Christmas category layout only (theme removed at Bill's request,
+       2026-12-21): on phones the free Christmas button takes its own row. */
+    @media (max-width: 640px) {
+      .category-select-list { flex-wrap: wrap; }
+      .category-select-list .btn-category { flex: 1 1 30%; }
+      .category-select-list .btn-category.btn-christmas { flex: 1 1 100%; order: -1; padding: 12px 6px; }
+    }
+
+    /* Christmas category button palette (Bill, 2026-12-21):
+       Christmas red, green and blue, gold trim, cream lettering. */
+    .btn-category.btn-christmas {
+      background: linear-gradient(90deg, #c8102e 0%, #c8102e 18%, #0a7a3d 42%, #0a7a3d 58%, #0b3d91 82%, #0b3d91 100%);
+      color: #ffe9a8;
+      border: 1.5px solid #d4af37;
+      text-shadow: 0 0 8px rgba(255,215,94,.65), 0 1px 2px rgba(0,0,0,.8);
+      box-shadow: 0 0 16px rgba(212,175,55,.35), inset 0 1px 0 rgba(255,233,168,.45), inset 0 -8px 14px rgba(0,0,0,.35);
+      letter-spacing: .6px;
+      font-size: clamp(.78rem, 2.8vw, .95rem);
+      text-transform: none;
+      padding-top: 12px; padding-bottom: 12px;
+    }
+    .btn-category.btn-christmas:hover {
+      background: linear-gradient(90deg, #e01a3c 0%, #e01a3c 18%, #0d9448 42%, #0d9448 58%, #1256c4 82%, #1256c4 100%);
+      color: #fff6d8;
+      border-color: #ffe9a8;
+      box-shadow: 0 0 24px rgba(255,215,94,.55), inset 0 1px 0 rgba(255,233,168,.6), inset 0 -8px 14px rgba(0,0,0,.3);
+    }
+
+    /* Caption under the Christmas category button (Bill, 2026-12-21). */
+    .christmas-caption {
+      margin-top: 7px; text-align: center;
+      font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+      font-size: clamp(.85rem, 2.6vw, 1.02rem); font-weight: 600;
+      color: #ffe9a8; text-shadow: 0 0 10px rgba(255,215,94,.45), 0 1px 3px rgba(0,0,0,.8);
+      letter-spacing: .4px;
+    }
+
+
+    /* Little gold stars over the Christmas button (Bill, 2026-12-21). */
+    .btn-category.btn-christmas { position: relative; }
+    .btn-category.btn-christmas::before {
+      content: '✦ ✦ ✦';
+      position: absolute; top: -11px; left: 0; right: 0;
+      text-align: center; pointer-events: none;
+      color: #ffd75e; font-size: .72rem; letter-spacing: 26px; text-indent: 26px;
+      text-shadow: 0 0 8px rgba(255,215,94,.9), 0 1px 3px rgba(0,0,0,.8);
+    }
+
