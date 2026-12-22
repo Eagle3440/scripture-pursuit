@@ -2967,8 +2967,24 @@
       if (earnedHeadStart > 0) bonusSummary.push(`1 AUTO ADVANCE`);
       if (bankedStalls > 0) bonusSummary.push(`1 AUTO STALL`);
       const bonusText = bonusSummary.length ? ` Builder bonuses banked: ${bonusSummary.join(' · ')}.` : '';
-      qDisplay.textContent = `Shekel Builder Round complete! You accumulated ${currentBank.toLocaleString()} Shekels of Silver.${bonusText} Choose your line below.`;
-      showLines();
+      qDisplay.textContent = `Shekel Builder Round complete! You accumulated ${currentBank.toLocaleString()} Shekels of Silver.${bonusText}`;
+      // Stop screen (Bill, 2026-12-21): the builder timer can end mid-click,
+      // and the line cards used to appear right where the answers were, so a
+      // click meant for an answer picked a line by accident. Hold here until
+      // the player taps Continue; the button itself stays locked for a
+      // moment so a stray click can't blow straight through it either.
+      offersWrap.classList.remove('hidden');
+      offersWrap.classList.remove('opponents-mode');
+      offersWrap.innerHTML = '<button type="button" id="builder-continue-btn" class="btn-category" disabled style="--cat-rgb: 0, 210, 255; max-width: 420px; margin: 0 auto;">BUILDER ROUND COMPLETE…</button>';
+      const continueBtn = document.getElementById('builder-continue-btn');
+      setTimeout(() => {
+        continueBtn.disabled = false;
+        continueBtn.textContent = 'CONTINUE — CHOOSE YOUR LINE';
+      }, 1200);
+      continueBtn.onclick = () => {
+        qDisplay.textContent = `Shekel Builder Round complete! You accumulated ${currentBank.toLocaleString()} Shekels of Silver.${bonusText} Choose your line below.`;
+        showLines();
+      };
     }
 
     function lineCardHTML(id, emoji, name, boardText, offerText, detailHTML, tagline, accent) {
