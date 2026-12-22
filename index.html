@@ -2977,10 +2977,18 @@
       offersWrap.classList.remove('opponents-mode');
       offersWrap.innerHTML = '<button type="button" id="builder-continue-btn" class="btn-category" disabled style="--cat-rgb: 0, 210, 255; max-width: 420px; margin: 0 auto;">BUILDER ROUND COMPLETE…</button>';
       const continueBtn = document.getElementById('builder-continue-btn');
-      setTimeout(() => {
-        continueBtn.disabled = false;
-        continueBtn.textContent = 'CONTINUE — CHOOSE YOUR LINE';
-      }, 1200);
+      let lockSeconds = 3;
+      continueBtn.textContent = `BUILDER ROUND COMPLETE… ${lockSeconds}`;
+      const lockTick = setInterval(() => {
+        lockSeconds--;
+        if (lockSeconds > 0) {
+          continueBtn.textContent = `BUILDER ROUND COMPLETE… ${lockSeconds}`;
+        } else {
+          clearInterval(lockTick);
+          continueBtn.disabled = false;
+          continueBtn.textContent = 'CONTINUE — CHOOSE YOUR LINE';
+        }
+      }, 1000);
       continueBtn.onclick = () => {
         qDisplay.textContent = `Shekel Builder Round complete! You accumulated ${currentBank.toLocaleString()} Shekels of Silver.${bonusText} Choose your line below.`;
         showLines();
@@ -3030,6 +3038,15 @@
       document.getElementById('line-express').onclick = () => selectLine('express');
       document.getElementById('line-saboteur').onclick = () => selectLine('saboteur');
       document.getElementById('line-technician').onclick = () => selectLine('technician');
+      // Second guard (Bill, 2026-12-21): line cards ignore clicks for the
+      // first moment after they appear, so rapid clicking can't chain
+      // through Continue straight into a line choice.
+      offersWrap.style.pointerEvents = 'none';
+      offersWrap.style.opacity = '0.55';
+      setTimeout(() => {
+        offersWrap.style.pointerEvents = '';
+        offersWrap.style.opacity = '';
+      }, 1500);
     }
 
     const TICKET_BONUS_KEY = 'bulletline_ticket_bonuses';
