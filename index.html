@@ -2994,7 +2994,7 @@
       if (earnedHeadStart > 0) bonusSummary.push(`1 AUTO ADVANCE`);
       if (bankedStalls > 0) bonusSummary.push(`1 AUTO STALL`);
       const bonusText = bonusSummary.length ? ` Builder bonuses banked: ${bonusSummary.join(' · ')}.` : '';
-      qDisplay.textContent = `Shekel Builder Round complete! You accumulated ${currentBank.toLocaleString()} Shekels of Silver.${bonusText}`;
+      qDisplay.textContent = `🎉 Congratulations! Shekel Builder Round complete! You accumulated ${currentBank.toLocaleString()} Shekels of Silver.${bonusText}`;
       // Stop screen (Bill, 2026-12-21): the builder timer can end mid-click,
       // and the line cards used to appear right where the answers were, so a
       // click meant for an answer picked a line by accident. Hold here until
@@ -3017,7 +3017,7 @@
         }
       }, 1000);
       continueBtn.onclick = () => {
-        qDisplay.textContent = `Shekel Builder Round complete! You accumulated ${currentBank.toLocaleString()} Shekels of Silver.${bonusText} Choose your line below.`;
+        qDisplay.textContent = `🎉 Congratulations! Shekel Builder Round complete! You accumulated ${currentBank.toLocaleString()} Shekels of Silver.${bonusText} Choose your line below.`;
         showLines();
       };
     }
