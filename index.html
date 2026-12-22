@@ -1891,9 +1891,9 @@
         // One-time reset so the sorted run starts at the easiest question,
         // not wherever earlier shuffled Christmas games left off.
         try {
-          if (!localStorage.getItem('bulletline_christmas_order_v1')) {
+          if (!localStorage.getItem('bulletline_christmas_order_v2')) {
             currentActiveDeck.forEach(item => usedQuestionIndices.delete(item.id));
-            localStorage.setItem('bulletline_christmas_order_v1', '1');
+            localStorage.setItem('bulletline_christmas_order_v2', '1');
             saveUsedQuestionIds();
           }
         } catch (e) {}
