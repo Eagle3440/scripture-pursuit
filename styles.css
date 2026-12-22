@@ -3091,3 +3091,20 @@
 
 
 
+
+    /* Phone front page fit (Bill, 2026-12-22): move the title/bridge
+       placeholder and ticker 2 (Arrivals/Departures board) up on phones
+       so all 7 train lines are visible. The Christmas button added a
+       row and pushed the board's bottom lines off/clipped. Phone only;
+       desktop untouched. */
+    @media (max-width: 767px) {
+      .logo-container { margin-bottom: 6px; }
+      .card-container { padding-top: 12px; }
+      .question-box { min-height: 40px; margin-bottom: 4px; }
+      .start-row { gap: 6px; }
+      .category-select-wrap { gap: 4px; margin-top: 0; }
+      .ticker-spacer { height: 2px; }
+      #ticker-wrap { margin-top: 6px; }
+      .ticker-board { padding: 8px 8px 10px; }
+      .ticker-rows { gap: 2px; }
+    }
