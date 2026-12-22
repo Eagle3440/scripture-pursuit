@@ -146,7 +146,7 @@
     <div id="logo-header-box" class="logo-container">
       <div id="main-title" class="train-logo-wrapper">
         <img id="title-train-img" src="title-train-closed.jpg" alt="The Bullet Line" class="train-title-image">
-        <video id="title-intro-video" class="title-intro-video" src="title-intro.mp4" muted playsinline preload="auto" aria-label="Title intro video"></video>
+        <video id="title-intro-video" class="title-intro-video" src="title-intro.mp4" autoplay muted playsinline preload="auto" aria-label="Title intro video"></video>
         <div id="title-fade-veil" class="title-fade-veil" aria-hidden="true"></div>
         <button id="title-intro-replay" class="title-intro-replay" type="button" aria-label="Replay intro video" title="Replay intro video">&#8635;</button>
         <div id="clock-dock" class="clock-dock" aria-hidden="true"></div>
@@ -873,9 +873,29 @@
       introVideoPlaying = true;
       iv.classList.remove('hidden');
       try { iv.currentTime = 0; } catch (e) {}
-      iv.muted = soundMuted; // follows the sound switch (starts muted: autoplay-safe)
+      // Phone fix (Bill, 2026-12-22): the title train didn't move on
+      // phones. Phone browsers only autoplay muted inline video, and
+      // an unmuted rotation video (after the sound switch was turned
+      // on) gets refused and fell back to the still picture. On phones
+      // the title videos always play muted + inline; desktop still
+      // follows the sound switch.
+      iv.playsInline = true;
+      iv.muted = isPhoneWidth() ? true : soundMuted;
       const p = iv.play();
-      if (p && typeof p.catch === 'function') p.catch(() => showTitlePicture());
+      if (p && typeof p.catch === 'function') p.catch(() => {
+        // Autoplay refused (phone data-saver / not loaded yet): retry
+        // once the video can play, and on the first tap anywhere on
+        // the front page, instead of giving up to the still picture.
+        const retry = () => {
+          if (document.getElementById('start-game-btn').classList.contains('hidden')) return;
+          iv.muted = true;
+          const rp = iv.play();
+          if (rp && typeof rp.catch === 'function') rp.catch(() => showTitlePicture());
+        };
+        iv.addEventListener('canplay', retry, { once: true });
+        document.addEventListener('touchstart', retry, { once: true, passive: true });
+        document.addEventListener('click', retry, { once: true });
+      });
       publishBulletlineDeparture(); // the departure is now EN ROUTE on the board's Bullet Line row
     }
     // Arms the 3-second launch-warning lead before a title video. Extracted so
