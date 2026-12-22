@@ -1670,6 +1670,7 @@
           ref: item.ref || "KJV Reference", text: item.text || "Scripture reference.", testament: testament,
           category: category,
           christmas: item.christmas === true,
+          christmasOrder: item.christmasOrder || 999,
           level: levelTags[id],
           // "stock" questions are always free; "paid" ones require owning
           // this question's pack (see isQuestionAvailable / bulletline_owned_packs).
@@ -1883,6 +1884,31 @@
         currentActiveDeck = getQuestionPool();
       }
       if (!currentActiveDeck.length) return null;
+      // Christmas category (Bill, 2026-12-21): questions run easiest to
+      // hardest in christmasOrder, instead of the opponent level mix.
+      // Progress carries across games; after all 78, it starts over.
+      if (activeCategoryFilter === 'christmas') {
+        // One-time reset so the sorted run starts at the easiest question,
+        // not wherever earlier shuffled Christmas games left off.
+        try {
+          if (!localStorage.getItem('bulletline_christmas_order_v1')) {
+            currentActiveDeck.forEach(item => usedQuestionIndices.delete(item.id));
+            localStorage.setItem('bulletline_christmas_order_v1', '1');
+            saveUsedQuestionIds();
+          }
+        } catch (e) {}
+        let remaining = currentActiveDeck
+          .filter(item => item.christmas && !usedQuestionIndices.has(item.id))
+          .sort((a, b) => a.christmasOrder - b.christmasOrder);
+        if (!remaining.length) {
+          currentActiveDeck.forEach(item => usedQuestionIndices.delete(item.id));
+          remaining = [...currentActiveDeck].sort((a, b) => a.christmasOrder - b.christmasOrder);
+        }
+        const q = remaining[0];
+        usedQuestionIndices.add(q.id);
+        saveUsedQuestionIds();
+        return q;
+      }
       if (!levelSlotQueue.length) buildLevelSlots();
       const want = levelSlotQueue.shift();
       for (const level of LEVEL_FALLBACK_ORDER[want]) {
@@ -2793,6 +2819,7 @@
            <div style="font-size:0.7rem; font-weight:800; letter-spacing:3px; color:#d4af37;">THE RIVAL AWAITS</div>
            <div style="font-size:1.4rem; font-weight:900; letter-spacing:1px; color:#eef2f7; margin:4px 0;">CHOOSE YOUR OPPONENT</div>
            <div style="font-size:0.8rem; color:#8fa0b8;">Each one drives Train X. The sharper the mind, the richer the win &mdash; tap a card to race.</div>
+           ${pendingCategoryId === 'christmas' ? '<div style="font-size:0.85rem; color:#ffd75e; font-weight:700; margin-top:6px;">✦ Christmas questions run easiest to hardest, whichever rival you pick ✦</div>' : ''}
          </div>` +
         OPPONENTS.map(o => `
           <div class="opp-card${o.id === chosenOpponent.id ? ' chosen' : ''}" onclick="chooseOpponent('${o.id}')" role="button" aria-label="Challenge the ${o.name}">
