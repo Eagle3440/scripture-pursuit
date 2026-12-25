@@ -3103,8 +3103,9 @@
       .question-box { min-height: 40px; margin-bottom: 4px; }
       .start-row { gap: 6px; }
       .category-select-wrap { gap: 4px; margin-top: 0; }
-      .ticker-spacer { height: 2px; }
-      #ticker-wrap { margin-top: 6px; }
+      #christmas-open-house-note { margin: 2px 0 0 !important; }
+      .ticker-spacer { height: 0; }
+      #ticker-wrap { margin-top: 2px; }
       .ticker-board { padding: 8px 8px 10px; }
       .ticker-rows { gap: 2px; }
     }
@@ -3114,9 +3115,12 @@
        line off screen. Bring the board up by tightening the gaps
        above it; phone rules above are untouched. */
     @media (min-width: 768px) {
+      .logo-container { margin-bottom: 4px; }
+      .card-container { padding-top: 10px; }
+      .start-row { gap: 6px; }
       .category-select-wrap { gap: 4px; margin-top: 0; }
       #christmas-open-house-note { margin: 2px 0 0 !important; }
-      .ticker-spacer { height: 2px; }
-      #ticker-wrap { margin-top: 2px; }
+      .ticker-spacer { height: 0; }
+      #ticker-wrap { margin-top: 0; }
       .ticker-board { padding-bottom: 8px; }
     }
