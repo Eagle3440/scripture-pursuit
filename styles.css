@@ -3068,10 +3068,25 @@
       border: 1.5px solid #d4af37;
       text-shadow: 0 0 8px rgba(255,215,94,.65), 0 1px 2px rgba(0,0,0,.8);
       box-shadow: 0 0 16px rgba(212,175,55,.35), inset 0 1px 0 rgba(255,233,168,.45), inset 0 -8px 14px rgba(0,0,0,.35);
-      letter-spacing: .6px;
+      letter-spacing: .4px;
       font-size: clamp(.78rem, 2.8vw, .95rem);
       text-transform: none;
       padding-top: 12px; padding-bottom: 12px;
+      /* Even the lettering out (Bill, 2026-12-25): centered both ways,
+         one balanced line on desktop instead of a lopsided wrap. */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+    }
+    @media (min-width: 768px) {
+      .btn-category.btn-christmas {
+        font-size: .72rem;
+        white-space: nowrap;
+        padding-left: 2px;
+        padding-right: 2px;
+      }
     }
     .btn-category.btn-christmas:hover {
       background: linear-gradient(90deg, #e01a3c 0%, #e01a3c 18%, #0d9448 42%, #0d9448 58%, #1256c4 82%, #1256c4 100%);
