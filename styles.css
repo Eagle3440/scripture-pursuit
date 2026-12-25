@@ -3115,12 +3115,16 @@
        line off screen. Bring the board up by tightening the gaps
        above it; phone rules above are untouched. */
     @media (min-width: 768px) {
-      .logo-container { margin-bottom: 4px; }
-      .card-container { padding-top: 10px; }
-      .start-row { gap: 6px; }
-      .category-select-wrap { gap: 4px; margin-top: 0; }
-      #christmas-open-house-note { margin: 2px 0 0 !important; }
+      .logo-container { margin-bottom: 0; }
+      .card-container { padding-top: 6px; }
+      .question-box { margin-bottom: 4px; }
+      .start-row { gap: 5px; }
+      .category-select-wrap { gap: 3px; margin-top: 0; }
+      .category-select-list .btn-category { padding: 8px 6px; }
+      #christmas-open-house-note { margin: 1px 0 0 !important; }
       .ticker-spacer { height: 0; }
       #ticker-wrap { margin-top: 0; }
-      .ticker-board { padding-bottom: 8px; }
+      .ticker-board { padding-bottom: 6px; }
+      .ticker-rows { gap: 2px; }
+      .ticker-cell { height: 15px; }
     }
