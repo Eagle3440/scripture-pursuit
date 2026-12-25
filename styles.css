@@ -3181,3 +3181,16 @@
         letter-spacing: 0.2px;
       }
     }
+
+    /* Phone Merry Christmas text (Bill, 2026-12-25): lay it out like
+       the desktop version — one centered line, stars either side —
+       instead of wrapping onto two lines in the smaller button. */
+    @media (max-width: 767px) {
+      .category-select-list .btn-category.btn-christmas {
+        white-space: nowrap;
+        font-size: 0.6rem;
+        letter-spacing: 0;
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
