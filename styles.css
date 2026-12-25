@@ -3154,3 +3154,30 @@
       .ticker-rows { gap: 3px; }
       .ticker-cell { height: 16px; }
     }
+
+    /* Phone category buttons (Bill, 2026-12-25): phone version only —
+       better layout, Christmas button smaller, no more than two rows
+       so everything fits. Six buttons in a 3-by-2 grid, Christmas
+       first at the same size as the rest. Desktop untouched. */
+    @media (max-width: 767px) {
+      .category-select-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .category-select-list .btn-category {
+        flex: none;
+        width: 100%;
+        padding: 8px 2px;
+        font-size: 0.62rem;
+        letter-spacing: 0.2px;
+        line-height: 1.15;
+      }
+      .category-select-list .btn-category.btn-christmas {
+        flex: none;
+        order: -1;
+        padding: 8px 2px;
+        font-size: 0.68rem;
+        letter-spacing: 0.2px;
+      }
+    }
