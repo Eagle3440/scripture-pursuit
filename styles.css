@@ -3132,8 +3132,8 @@
     @media (min-width: 768px) {
       /* Breathing room between title pic and ticker 1 (Bill,
          2026-12-25), repaid below so the board bottom still fits. */
-      .logo-container { margin-bottom: 12px; }
-      .card-container { padding-top: 10px; }
+      .logo-container { margin-bottom: 24px; }
+      .card-container { padding-top: 12px; }
       .question-box { margin-bottom: 2px; }
       .start-row { gap: 4px; }
       .category-select-wrap { gap: 3px; margin-top: 0; }
@@ -3141,7 +3141,7 @@
       #christmas-open-house-note { margin: 1px 0 0 !important; }
       .ticker-spacer { height: 0; }
       #ticker-wrap { margin-top: 0; }
-      .ticker-board { padding-bottom: 6px; }
-      .ticker-rows { gap: 2px; }
-      .ticker-cell { height: 15px; }
+      .ticker-board { padding-bottom: 4px; }
+      .ticker-rows { gap: 1px; }
+      .ticker-cell { height: 14px; }
     }
