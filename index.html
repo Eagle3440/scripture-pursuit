@@ -1728,7 +1728,18 @@
     // null = play everything stocked/unlocked; otherwise one of CATEGORY_META's ids.
     let activeCategoryFilter = null;
 
+    // Christmas open house (Bill, 2026-12-25): every category, Christmas
+    // questions included, is open to everyone through Saturday, Jan 2,
+    // 2027. At midnight starting Sunday, Jan 3, 2027 the timer runs out
+    // and packs go back to owned-only on their own — no file swap needed.
+    function christmasOpenHouse() {
+      return new Date() < new Date('2027-01-03T00:00:00');
+    }
+
     function getOwnedPackIds() {
+      if (christmasOpenHouse()) {
+        return ['torah', 'gospels', 'kings', 'prophets', 'epistles'];
+      }
       try {
         const raw = localStorage.getItem('bulletline_owned_packs');
         const parsed = raw ? JSON.parse(raw) : [];
@@ -4405,6 +4416,12 @@
       function tickerRandChar() { return TICKER_CHARS[Math.floor(Math.random() * TICKER_CHARS.length)]; }
 
       function tickerOwnedPacks() {
+        // Christmas open house through Saturday, Jan 2, 2027 (Bill,
+        // 2026-12-25): no line shows LOCKED until the timer runs out
+        // at midnight starting Sunday, Jan 3, 2027.
+        if (new Date() < new Date('2027-01-03T00:00:00')) {
+          return ["torah", "kings", "prophets", "gospels", "epistles"];
+        }
         try {
           const raw = localStorage.getItem('bulletline_owned_packs');
           const parsed = raw ? JSON.parse(raw) : [];
