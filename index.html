@@ -290,6 +290,7 @@
           </div>
           <div id="category-select-wrap" class="category-select-wrap hidden">
             <div class="category-select-label">— OR PLAY A CATEGORY —</div>
+            <div id="christmas-open-house-note" style="color:#b8bec9;font-size:0.85em;text-align:center;margin:2px 0 8px;">All categories free through Jan 2, 2027</div>
             <div id="category-select-list" class="category-select-list"></div>
           </div>
           <div id="builder-options" class="options-grid hidden"></div>
@@ -2763,6 +2764,8 @@
       if (!wrap || !list || masterPDFDeck.length === 0) return;
 
       const owned = getOwnedPackIds();
+      const openHouseNote = document.getElementById('christmas-open-house-note');
+      if (openHouseNote) openHouseNote.style.display = christmasOpenHouse() ? '' : 'none';
       list.innerHTML = '';
 
       CATEGORY_META.forEach(cat => {
