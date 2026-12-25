@@ -3130,18 +3130,20 @@
        line off screen. Bring the board up by tightening the gaps
        above it; phone rules above are untouched. */
     @media (min-width: 768px) {
-      /* Breathing room between title pic and ticker 1 (Bill,
-         2026-12-25), repaid below so the board bottom still fits. */
-      .logo-container { margin-bottom: 24px; }
-      .card-container { padding-top: 12px; }
-      .question-box { margin-bottom: 2px; }
-      .start-row { gap: 4px; }
-      .category-select-wrap { gap: 3px; margin-top: 0; }
-      .category-select-list .btn-category { padding: 6px 6px; }
-      #christmas-open-house-note { margin: 1px 0 0 !important; }
-      .ticker-spacer { height: 0; }
-      #ticker-wrap { margin-top: 0; }
-      .ticker-board { padding-bottom: 4px; }
-      .ticker-rows { gap: 1px; }
-      .ticker-cell { height: 14px; }
+      /* Laid out properly (Bill, 2026-12-25): title pic a touch
+         narrower so it is shorter, comfortable gaps everywhere,
+         and the board bottom still clears the footer. */
+      .logo-container { margin-bottom: 18px; }
+      .train-logo-wrapper { width: 93%; margin: 0 auto; }
+      .card-container { padding-top: 14px; }
+      .question-box { margin-bottom: 6px; }
+      .start-row { gap: 8px; }
+      .category-select-wrap { gap: 6px; margin-top: 2px; }
+      .category-select-list .btn-category { padding: 9px 6px; }
+      #christmas-open-house-note { margin: 2px 0 0 !important; }
+      .ticker-spacer { height: 6px; }
+      #ticker-wrap { margin-top: 4px; }
+      .ticker-board { padding-bottom: 10px; }
+      .ticker-rows { gap: 3px; }
+      .ticker-cell { height: 16px; }
     }
