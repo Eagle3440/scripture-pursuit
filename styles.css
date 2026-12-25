@@ -3108,3 +3108,15 @@
       .ticker-board { padding: 8px 8px 10px; }
       .ticker-rows { gap: 2px; }
     }
+
+    /* Desktop front page fit (Bill, 2026-12-25): all six category
+       buttons plus the free-through note pushed ticker 2's bottom
+       line off screen. Bring the board up by tightening the gaps
+       above it; phone rules above are untouched. */
+    @media (min-width: 768px) {
+      .category-select-wrap { gap: 4px; margin-top: 0; }
+      #christmas-open-house-note { margin: 2px 0 0 !important; }
+      .ticker-spacer { height: 2px; }
+      #ticker-wrap { margin-top: 2px; }
+      .ticker-board { padding-bottom: 8px; }
+    }
