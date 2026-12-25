@@ -3113,16 +3113,23 @@
        row and pushed the board's bottom lines off/clipped. Phone only;
        desktop untouched. */
     @media (max-width: 767px) {
-      .logo-container { margin-bottom: 6px; }
-      .card-container { padding-top: 12px; }
-      .question-box { min-height: 40px; margin-bottom: 4px; }
-      .start-row { gap: 6px; }
+      /* Phone fit with all six category buttons + free note (Bill,
+         2026-12-25): widths match the title pic, gaps stay even,
+         board bottom clears the footer. */
+      .logo-container { margin-bottom: 8px; width: 100%; }
+      .train-logo-wrapper { width: 100%; margin: 0 auto; }
+      .card-container { padding-top: 10px; width: 100%; box-sizing: border-box; align-self: stretch; }
+      .question-box { min-height: 36px; margin-bottom: 4px; }
+      .start-row { gap: 5px; }
       .category-select-wrap { gap: 4px; margin-top: 0; }
+      .category-select-list .btn-category { padding: 7px 4px; }
+      .category-select-list .btn-category.btn-christmas { padding: 8px 4px; }
       #christmas-open-house-note { margin: 2px 0 0 !important; }
       .ticker-spacer { height: 0; }
-      #ticker-wrap { margin-top: 2px; }
-      .ticker-board { padding: 8px 8px 10px; }
-      .ticker-rows { gap: 2px; }
+      #ticker-wrap { margin-top: 4px; }
+      .ticker-board { padding: 6px 8px 8px; }
+      .ticker-rows { gap: 1px; }
+      .ticker-cell { height: 14px; }
     }
 
     /* Desktop front page fit (Bill, 2026-12-25): all six category
@@ -3133,9 +3140,9 @@
       /* Laid out properly (Bill, 2026-12-25): title pic a touch
          narrower so it is shorter, comfortable gaps everywhere,
          and the board bottom still clears the footer. */
-      .logo-container { margin-bottom: 18px; }
-      .train-logo-wrapper { width: 93%; margin: 0 auto; }
-      .card-container { padding-top: 14px; }
+      .logo-container { margin-bottom: 14px; width: 100%; }
+      .train-logo-wrapper { width: 100%; margin: 0 auto; }
+      .card-container { padding-top: 14px; width: 100%; box-sizing: border-box; align-self: stretch; }
       .question-box { margin-bottom: 6px; }
       .start-row { gap: 8px; }
       .category-select-wrap { gap: 6px; margin-top: 2px; }
